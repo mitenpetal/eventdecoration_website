@@ -1,0 +1,109 @@
+﻿/* -------------------------------------------------
+   GLOBAL RESET & TYPOGRAPHY
+--------------------------------------------------- */
+*,
+*::before,
+*::after { box-sizing: border-box; margin:0; padding:0; }
+html { font-size: 100%; scroll-behavior: smooth; }
+body {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    line-height: 1.6;
+    color:#333;
+    background:#fafafa;
+}
+a { color:#0066cc; text-decoration:none; }
+a:hover { text-decoration:underline; }
+
+/* -------------------------------------------------
+   LAYOUT – HEADER, FOOTER, MAIN
+--------------------------------------------------- */
+.site-header,
+.site-footer {
+    background:#222;
+    color:#fff;
+    padding:1rem;
+}
+.site-header { display:flex; align-items:center; justify-content:space-between; }
+.logo img { max-height:45px; }
+.main-nav ul { list-style:none; display:flex; gap:1rem; }
+.main-nav a { color:#fff; font-weight:500; }
+.main-nav a:hover { color:#ffdd57; }
+
+/* Hamburger – hidden on desktop */
+#nav-toggle { display:none; flex-direction:column; gap:4px; background:none; border:none; cursor:pointer; }
+#nav-toggle .bar { width:25px; height:3px; background:#fff; transition:0.3s; }
+@media (max-width:768px) {
+    #nav-toggle { display:flex; }
+    #nav-menu { 
+        position:absolute; top:70px; right:0; background:#222; 
+        flex-direction:column; width:200px; display:none; 
+    }
+    #nav-menu.show { display:flex; }
+    .main-nav ul { flex-direction:column; gap:0; }
+}
+
+/* -------------------------------------------------
+   HERO / CAROUSEL
+--------------------------------------------------- */
+.carousel { position:relative; overflow:hidden; max-height:500px; }
+.carousel img { width:100%; height:auto; display:block; }
+.carousel .caption {
+    position:absolute; bottom:20%; left:10%; color:#fff;
+    background:rgba(0,0,0,0.5); padding:1rem 1.5rem; border-radius:5px;
+}
+.carousel .dots { position:absolute; bottom:10px; left:50%; transform:translateX(-50%); display:flex; gap:8px; }
+.carousel .dot {
+    width:12px; height:12px; border-radius:50%; background:#fff; opacity:0.5; cursor:pointer;
+}
+.carousel .dot.active { opacity:1; }
+
+/* -------------------------------------------------
+   GALLERY GRID
+--------------------------------------------------- */
+.gallery-grid {
+    display:grid; grid-template-columns:repeat(auto-fill, minmax(250px,1fr));
+    gap:15px; padding:1rem;
+}
+.gallery-grid img {
+    width:100%; height:auto; object-fit:cover; border-radius:4px;
+    transition:transform .3s;
+}
+.gallery-grid img:hover { transform:scale(1.05); }
+
+/* -------------------------------------------------
+   CONTACT PAGE
+--------------------------------------------------- */
+.contact-wrapper { max-width:900px; margin:auto; padding:1rem; }
+.contact-details { display:flex; flex-direction:column; gap:0.8rem; margin-bottom:2rem; }
+.contact-details span { display:flex; align-items:center; gap:0.5rem; }
+.contact-details i { font-size:1.2rem; }
+
+/* Simple form styling */
+.contact-form { display:grid; gap:1rem; }
+.contact-form input,
+.contact-form textarea {
+    width:100%; padding:0.8rem; border:1px solid #ccc; border-radius:4px;
+}
+.contact-form button {
+    background:#0066cc; color:#fff; border:none; padding:0.8rem 1.2rem;
+    border-radius:4px; cursor:pointer; font-size:1rem;
+}
+.contact-form button:hover { background:#004a99; }
+
+/* -------------------------------------------------
+   RESPONSIVE TYPOS
+--------------------------------------------------- */
+h1 { font-size:2.2rem; margin-bottom:0.5rem; }
+h2 { font-size:1.8rem; margin-bottom:0.5rem; }
+p { margin-bottom:1rem; }
+
+@media (max-width:600px) {
+    h1 { font-size:1.8rem; }
+    h2 { font-size:1.5rem; }
+}
+
+/* -------------------------------------------------
+   UTILITIES
+--------------------------------------------------- */
+.text-center { text-align:center; }
+.mt-2 { margin-top:2rem; }
